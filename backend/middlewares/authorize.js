@@ -27,14 +27,15 @@ const permissionByMethod = {
 };
 
 const permissionByPath = {
-	Works: ['/works', '/work-orders'],
-	Production: ['/production', '/stages', '/stage-records'],
-	Clients: ['/clients'],
-	Collaborators: ['/collaborators', '/workers'],
-	'Internal notes': ['/internal-notes', '/notes'],
-	'Shared documents': ['/shared-documents', '/documents', '/files'],
-	Communication: ['/communication', '/messages'],
-	'Catálogos' : ['/catalogs', '/work-types', '/materials', '/teeth', '/colors'],
+	Trabalhos: ['/works', '/work-orders'],
+	'Produção': ['/stages', '/stage-records'],
+	Clientes: ['/clients'],
+	Colaboradores: ['/collaborators'],
+	Notas: ['/notes'],
+	Ficheiros: ['/files'],
+	Mensagens: ['/messages'],
+	'Catálogos' : ['/work-types', '/materials', '/teeth', '/colors'],
+	Utilizadores : ['/users']
 };
 
 function permissionForPath(requestPath) {
