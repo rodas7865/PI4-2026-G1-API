@@ -1,21 +1,7 @@
 const db = require('../config/database');
 const authenticate = require('./authenticate');
 
-const authorizationQuery = `
-	SELECT
-		r.role_name AS role,
-		COALESCE(BOOL_OR(rp.can_read), FALSE) AS "canRead",
-		COALESCE(BOOL_OR(rp.can_write), FALSE) AS "canWrite"
-	FROM worker w
-	JOIN app_user u ON u.user_id = w.user_id
-	JOIN app_role r ON r.role_id = u.role_id
-	LEFT JOIN role_permissions rp ON rp.role_id = r.role_id
-	LEFT JOIN permission p
-		ON p.permission_id = rp.permission_id
-		AND p.permission_name = $2
-	WHERE w.user_id = $1
-	GROUP BY r.role_name;
-`;
+const authorizationQuery = `SELECT * FROM worker_permissions_view WHERE user_id = $1 AND permission = $2`;
 
 const permissionByMethod = {
 	GET: 'canRead',
