@@ -1,20 +1,7 @@
 const db = require('../config/database');
 const authenticate = require('./authenticate');
 
-const authorizationQuery = `
-	SELECT
-		r.role_name AS role,
-		COALESCE(BOOL_OR(rp.can_read), FALSE) AS "canRead",
-		COALESCE(BOOL_OR(rp.can_write), FALSE) AS "canWrite"
-	FROM worker w
-	JOIN app_role r ON r.role_id = w.role_id
-	LEFT JOIN role_permissions rp ON rp.role_id = r.role_id
-	LEFT JOIN permission p
-		ON p.permission_id = rp.permission_id
-		AND p.permission_name = $2
-	WHERE w.user_id = $1
-	GROUP BY r.role_name;
-`;
+const authorizationQuery = `SELECT * FROM worker_permissions_view WHERE user_id = $1 AND permission = $2`;
 
 const permissionByMethod = {
 	GET: 'canRead',
@@ -26,14 +13,15 @@ const permissionByMethod = {
 };
 
 const permissionByPath = {
-	Works: ['/works', '/work-orders'],
-	Production: ['/production', '/stages', '/stage-records'],
-	Clients: ['/clients'],
-	Collaborators: ['/collaborators', '/workers'],
-	'Internal notes': ['/internal-notes', '/notes'],
-	'Shared documents': ['/shared-documents', '/documents', '/files'],
-	Communication: ['/communication', '/messages'],
-	'Catálogos' : ['/catalogs', '/work-types', '/materials', '/teeth', '/colors'],
+	Trabalhos: ['/works', '/work-orders'],
+	'Produção': ['/stages', '/stage-records'],
+	Clientes: ['/clients'],
+	Colaboradores: ['/collaborators'],
+	Notas: ['/notes'],
+	Ficheiros: ['/files'],
+	Mensagens: ['/messages'],
+	'Catálogos' : ['/work-types', '/materials', '/teeth', '/colors'],
+	Utilizadores : ['/users']
 };
 
 function permissionForPath(requestPath) {
