@@ -71,7 +71,7 @@ app.use('/stage-record', authorize, stageRecordController);
 app.use('/stages', authorize, stagesController);
 app.use('/work-orders', authorize, workOrdersController);
 app.use('/work-types', authorize, workTypesController);
-app.use('/work', authorize, workController);
+app.use('/works', authorize, workController);
 
 
 app.get('/', (req, res) => {

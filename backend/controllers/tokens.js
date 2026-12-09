@@ -22,9 +22,9 @@ router.post('/', async (req, res) => {
             return res.status(401).json({ error: 'Invalid password' });
         }
 
-        const token = jwt.sign({ user: user.user_id }, process.env.JWT_SECRET, { expiresIn: '1h' });
-        console.log('Generated JWT token:', token);
-        console.log('userid:', user.user_id);
+        const expirationTime = req.body.rememberMe ? '7d' : '1h'; // 7 days if rememberMe is true, otherwise 1 hour
+
+        const token = jwt.sign({ user: user.user_id, account_type: user.account_type, name: user.name }, process.env.JWT_SECRET, { expiresIn: expirationTime});
         res.cookie('token', token, { httpOnly: true, secure: true });
         res.send('Token created');
 
