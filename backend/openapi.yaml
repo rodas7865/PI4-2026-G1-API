@@ -1635,6 +1635,30 @@ paths:
                 items:
                   $ref: '#/components/schemas/StageIndex'
 
+  /permissions/{userId}:
+    get:
+      summary: Obter permissões de um usuário
+      description: Retorna as permissões associadas ao usuário informado.
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          description: ID do usuário.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Permissões do usuário retornadas com sucesso.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '404':
+          description: Usuário não encontrado.
+        '500':
+          description: Erro interno do servidor.
+
 components:
   parameters:
     noteId:

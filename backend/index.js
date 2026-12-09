@@ -12,6 +12,7 @@ const path = require('path');
 const validator = require('express-openapi-validator');
 const cookieParser = require('cookie-parser');
 const authorize = require('./middlewares/authorize');
+const authenticate = require('./middlewares/authenticate');
 
 app.use(express.json());
 app.use(cookieParser());
@@ -55,6 +56,7 @@ const stagesController = require('./controllers/stages');
 const workOrdersController = require('./controllers/work-orders');
 const workTypesController = require('./controllers/work-types');
 const workController = require('./controllers/works');
+const permissionsController = require('./controllers/permissions');
 
 //falta o middleware de role base auth & implementar o resto das rotas
 app.use('/tokens', tokensController);
@@ -72,6 +74,7 @@ app.use('/stages', authorize, stagesController);
 app.use('/work-orders', authorize, workOrdersController);
 app.use('/work-types', authorize, workTypesController);
 app.use('/works', authorize, workController);
+app.use('/permissions', authenticate, permissionsController);
 
 
 app.get('/', (req, res) => {
