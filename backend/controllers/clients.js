@@ -15,16 +15,32 @@ router.get('/', async (_req, res) => {
 router.get('/search/:name', async (req, res) => {
     try {
         const result = await db.query(
-            `SELECT c.*
+            `SELECT DISTINCT c.user_id, v.name
              FROM client c
              JOIN new_work_client_info_view v ON v.user_id = c.user_id
              WHERE v.name ILIKE $1
-             ORDER BY c.client_id`,
+             ORDER BY c.user_id`,
             [`%${req.params.name}%`]
         );
         res.json(result.rows);
     } catch (error) {
         console.error('Error searching clients by name:', error);
+        res.status(500).json({ error: 'Internal server error' });
+    }
+});
+
+router.get('/byUserId/:userID', async (req, res) => {
+    try {
+        const result = await db.query(
+            'SELECT * FROM client WHERE user_id = $1',
+            [req.params.userID]
+        );
+        if (result.rows.length === 0) {
+            return res.status(404).json({ error: 'Client not found' });
+        }
+        res.json(result.rows[0]);
+    } catch (error) {
+        console.error('Error fetching client by user ID:', error);
         res.status(500).json({ error: 'Internal server error' });
     }
 });
@@ -71,5 +87,7 @@ router.delete('/:clientId', async (req, res) => {
         res.status(500).json({ error: 'Internal server error' });
     }
 });
+
+
 
 module.exports = router;

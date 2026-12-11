@@ -293,7 +293,36 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Client'
+                  type: object
+                  properties:
+                    user_id:
+                      type: integer
+                    name:
+                      type: string
+                  required: [user_id, name]
+        '500':
+          description: Erro interno do servidor.
+  /clients/byUserId/{userID}:
+    get:
+      summary: Obter cliente pelo ID do usuário
+      security:
+        - cookieSession: []
+      parameters:
+        - name: userID
+          in: path
+          required: true
+          description: ID do usuário associado ao cliente.
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Cliente encontrado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Client'
+        '404':
+          description: Cliente não encontrado.
         '500':
           description: Erro interno do servidor.
   /clients/{clientId}:
