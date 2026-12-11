@@ -12,6 +12,20 @@ router.get('/', async (_req, res) => {
     }
 });
 
+router.post('/', async (req, res) => {
+    try {
+        const { userId, nif, address } = req.body;
+        const result = await db.query(
+            'SELECT row_to_json(fn_create_client($1::INTEGER,$2::VARCHAR(30),$3::VARCHAR(250))) AS client',
+            [userId, nif, address]
+        );
+        res.status(201).json(result.rows[0].client);
+    } catch (error) {
+        console.error('Error creating client:', error);
+        res.status(500).json({ error: 'Internal server error' });
+    }
+});
+
 router.get('/search/:name', async (req, res) => {
     try {
         const result = await db.query(
