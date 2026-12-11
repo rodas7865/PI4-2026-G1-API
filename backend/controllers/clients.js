@@ -12,16 +12,19 @@ router.get('/', async (_req, res) => {
     }
 });
 
-router.post('/', async (req, res) => {
+router.get('/search/:name', async (req, res) => {
     try {
-        const { userId, nif, address } = req.body;
         const result = await db.query(
-            'SELECT row_to_json(fn_create_client($1::INTEGER,$2::VARCHAR(30),$3::VARCHAR(250))) AS client',
-            [userId, nif, address]
+            `SELECT c.*
+             FROM client c
+             JOIN new_work_client_info_view v ON v.user_id = c.user_id
+             WHERE v.name ILIKE $1
+             ORDER BY c.client_id`,
+            [`%${req.params.name}%`]
         );
-        res.status(201).json(result.rows[0].client);
+        res.json(result.rows);
     } catch (error) {
-        console.error('Error creating client:', error);
+        console.error('Error searching clients by name:', error);
         res.status(500).json({ error: 'Internal server error' });
     }
 });

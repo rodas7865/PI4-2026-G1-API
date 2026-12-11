@@ -273,6 +273,29 @@ paths:
                 $ref: '#/components/schemas/Client'
         '400':
           description: Requisição inválida.
+  /clients/search/{name}:
+    get:
+      summary: Buscar clientes pelo nome
+      security:
+        - cookieSession: []
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+            minLength: 1
+      responses:
+        '200':
+          description: Lista de clientes correspondentes ao nome informado.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Client'
+        '500':
+          description: Erro interno do servidor.
   /clients/{clientId}:
     get:
       summary: Obter cliente
