@@ -15,9 +15,9 @@ router.get('/', async (req, res) => {
 
 router.post('/', async (req, res) => {
     try {
-        const { name, email, password, contactInfo, accountStatus, accountType,  } = req.body;
+        const { name, email, password, contactInfo, accountStatus, accountType, roleId } = req.body;
         const hashedPassword = await bcrypt.hash(password, 12);
-        const result = await db.query('SELECT row_to_json(fn_create_app_user($1::VARCHAR(100),$2::VARCHAR(100),$3::VARCHAR(255),$4::VARCHAR(50),$5::VARCHAR(50),$6::VARCHAR(200)))::jsonb - \'password\'', [name, email, hashedPassword, contactInfo, accountStatus, accountType ]);
+        const result = await db.query('SELECT row_to_json(fn_create_app_user($1::VARCHAR(100),$2::VARCHAR(100),$3::VARCHAR(255),$4::VARCHAR(50),$5::VARCHAR(50),$6::VARCHAR(200),$7::INTEGER))::jsonb - \'password\'', [name, email, hashedPassword, contactInfo, accountStatus, accountType, roleId]);
         res.status(201).json(result.rows[0]);
     } catch (error) {
         console.error('Error creating user:', error);

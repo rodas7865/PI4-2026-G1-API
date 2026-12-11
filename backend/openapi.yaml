@@ -1876,12 +1876,15 @@ components:
           enum: [client, worker, admin]
         contactInfo:
           type: string
+        roleId:
+          type: integer
       required:
         - name
         - password
         - email
         - accountStatus
         - accountType
+        - roleId
 
     UserUpdate:
       allOf:
