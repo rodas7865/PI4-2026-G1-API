@@ -57,6 +57,7 @@ const workOrdersController = require('./controllers/work-orders');
 const workTypesController = require('./controllers/work-types');
 const workController = require('./controllers/works');
 const permissionsController = require('./controllers/permissions');
+const teethController = require('./controllers/teeth');
 
 //falta o middleware de role base auth & implementar o resto das rotas
 app.use('/tokens', tokensController);
@@ -71,6 +72,7 @@ app.use('/notes', authorize, notesController);
 app.use('/roles', authorize, rolesController);
 app.use('/stage-record', authorize, stageRecordController);
 app.use('/stages', authorize, stagesController);
+app.use('/teeth', authorize, teethController);
 app.use('/work-orders', authorize, workOrdersController);
 app.use('/work-types', authorize, workTypesController);
 app.use('/works', authorize, workController);
