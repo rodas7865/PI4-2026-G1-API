@@ -29,7 +29,7 @@ router.post('/', async (req, res) => {
 router.get('/search/:name', async (req, res) => {
     try {
         const result = await db.query(
-            `SELECT DISTINCT c.user_id, v.name
+            `SELECT DISTINCT c.user_id,c.client_id, v.name
              FROM client c
              JOIN new_work_client_info_view v ON v.user_id = c.user_id
              WHERE v.name ILIKE $1
