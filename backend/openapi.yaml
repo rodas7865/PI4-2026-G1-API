@@ -1989,8 +1989,27 @@ components:
           format: date-time
       required: [workOrderId, clientId, patientId, nextAppointmentDate, patientExternalId, creationDateTime]
     WorkOrderInput:
-      allOf:
-        - $ref: '#/components/schemas/WorkOrder'
+      type: object
+      properties:
+        clientId:
+          type: integer
+        patientId:
+          type: string
+        nextAppointmentDate:
+          type: string
+          format: date
+        patientExternalId:
+          type: string
+          maxLength: 150
+        sex:
+          type: string
+          maxLength: 20
+        age:
+          type: integer
+        creationDateTime:
+          type: string
+          format: date-time
+      required: [clientId, patientId, nextAppointmentDate, patientExternalId, creationDateTime]
       description: Dados para criar ou atualizar uma ordem de serviço; workOrderId é gerado pelo servidor.
     Work:
       type: object
@@ -2020,8 +2039,30 @@ components:
             type: integer
       required: [workId, workOrderId, workTypeId, materialId, status]
     WorkInput:
-      allOf:
-        - $ref: '#/components/schemas/Work'
+      type: object
+      properties:
+        workOrderId:
+          type: integer
+        workTypeId:
+          type: integer
+        materialId:
+          type: integer
+        status:
+          type: string
+        colorId:
+          type: integer
+          nullable: true
+        additionalInformation:
+          type: string
+          maxLength: 200
+        nature:
+          type: string
+          maxLength: 20
+        toothIds:
+          type: array
+          items:
+            type: integer
+      required: [workOrderId, workTypeId, materialId, status]
       description: Dados para criar ou atualizar um trabalho; workId é gerado pelo servidor.
     WorkType:
       type: object
