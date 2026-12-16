@@ -21,10 +21,11 @@ router.post('/', async (req, res) => {
             patientExternalId,
             sex,
             age,
+            creationDateTime,
         } = req.body;
         const result = await db.query(
-            'SELECT row_to_json(fn_create_work_order($1::INTEGER,$2::VARCHAR(50),$3::DATE,$4::VARCHAR(150),$5::CHAR,$6::INTEGER)) AS work_order',
-            [clientId, patientId, nextAppointmentDate, patientExternalId, sex, age]
+            'SELECT row_to_json(fn_create_work_order($1::INTEGER,$2::VARCHAR(50),$3::DATE,$4::VARCHAR(150),$5::CHAR,$6::INTEGER,$7::TIMESTAMP)) AS work_order',
+            [clientId, patientId, nextAppointmentDate, patientExternalId, sex, age, creationDateTime]
         );
         res.status(201).json(result.rows[0].work_order);
     } catch (error) {
