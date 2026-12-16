@@ -23,7 +23,7 @@ router.post('/', async (req, res) => {
             age,
         } = req.body;
         const result = await db.query(
-            'SELECT row_to_json(fn_create_work_order($1::INTEGER,$2::VARCHAR(50),$3::DATE,$4::VARCHAR(150),$5::VARCHAR(20),$6::INTEGER)) AS work_order',
+            'SELECT row_to_json(fn_create_work_order($1::INTEGER,$2::VARCHAR(50),$3::DATE,$4::VARCHAR(150),$5::CHAR,$6::INTEGER)) AS work_order',
             [clientId, patientId, nextAppointmentDate, patientExternalId, sex, age]
         );
         res.status(201).json(result.rows[0].work_order);
@@ -60,7 +60,7 @@ router.patch('/:workOrderId', async (req, res) => {
             age,
         } = req.body;
         const result = await db.query(
-            'SELECT row_to_json(fn_update_work_order($1::INTEGER,$2::INTEGER,$3::VARCHAR(50),$4::DATE,$5::VARCHAR(150),$6::VARCHAR(20),$7::INTEGER)) AS work_order',
+            'SELECT row_to_json(fn_update_work_order($1::INTEGER,$2::INTEGER,$3::VARCHAR(50),$4::DATE,$5::VARCHAR(150),$6::CHAR,$7::INTEGER)) AS work_order',
             [
                 req.params.workOrderId,
                 clientId,

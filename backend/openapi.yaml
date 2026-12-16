@@ -1981,7 +1981,7 @@ components:
           maxLength: 150
         sex:
           type: string
-          maxLength: 20
+          maxLength: 1
         age:
           type: integer
         creationDateTime:
@@ -2003,7 +2003,7 @@ components:
           maxLength: 150
         sex:
           type: string
-          maxLength: 20
+          maxLength: 1
         age:
           type: integer
         creationDateTime:
