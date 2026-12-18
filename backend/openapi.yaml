@@ -2033,8 +2033,9 @@ components:
         nature:
           type: string
           maxLength: 20
-        toothIds:
+        teeth:
           type: array
+          description: IDs dos dentes associados ao trabalho.
           items:
             type: integer
       required: [workId, workOrderId, workTypeId, materialId, status]
@@ -2058,8 +2059,9 @@ components:
         nature:
           type: string
           maxLength: 20
-        toothIds:
+        teeth:
           type: array
+          description: IDs dos dentes associados ao trabalho.
           items:
             type: integer
       required: [workOrderId, workTypeId, materialId, status]

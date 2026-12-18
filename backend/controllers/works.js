@@ -22,10 +22,11 @@ router.post('/', async (req, res) => {
             colorId,
             additionalInformation,
             nature,
+            teeth,
         } = req.body;
         const result = await db.query(
-            'SELECT row_to_json(fn_create_work($1::INTEGER,$2::INTEGER,$3::INTEGER,$4::VARCHAR(50),$5::INTEGER,$6::VARCHAR(200),$7::VARCHAR(20))) AS work',
-            [workOrderId, workTypeId, materialId, status, colorId, additionalInformation, nature]
+            'SELECT row_to_json(fn_create_work($1::INTEGER,$2::INTEGER,$3::INTEGER,$4::VARCHAR(50),$5::INTEGER,$6::VARCHAR(200),$7::VARCHAR(20),$8::INTEGER[])) AS work',
+            [workOrderId, workTypeId, materialId, status, colorId, additionalInformation, nature, teeth]
         );
         res.status(201).json(result.rows[0]);
     } catch (error) {
