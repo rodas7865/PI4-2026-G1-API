@@ -21,7 +21,8 @@ const permissionByPath = {
 	Ficheiros: ['/files'],
 	Mensagens: ['/messages'],
 	'Catálogos' : ['/work-types', '/materials', '/teeth', '/colors'],
-	Utilizadores : ['/users']
+	Utilizadores : ['/users'],
+	Funções : ['/roles']
 };
 
 function permissionForPath(requestPath) {
