@@ -12,6 +12,19 @@ router.get('/', async (req, res) => {
     }
 });
 
+router.get('/:workTypeId/stages', async (req, res) => {
+    try {
+        const result = await db.query(
+            'SELECT * FROM stage_index WHERE work_type_id = $1 ORDER BY stage_index_id',
+            [req.params.workTypeId]
+        );
+        res.json(result.rows);
+    } catch (error) {
+        console.error('Error fetching stages for work type:', error);
+        res.status(500).json({ error: 'Internal server error' });
+    }
+});
+
 router.post('/', async (req, res) => {
     try {
         const { name, description } = req.body;

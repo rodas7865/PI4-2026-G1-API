@@ -1536,7 +1536,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StageIndex'
+              $ref: '#/components/schemas/StageIndexInput'
       responses:
         '201':
           description: Associação criada.
@@ -2125,6 +2125,15 @@ components:
         stageId:
           type: integer
       required: [stageIndexId, workTypeId, stageId]
+    StageIndexInput:
+      type: object
+      properties:
+        workTypeId:
+          type: integer
+        stageId:
+          type: integer
+      required: [workTypeId, stageId]
+      description: Dados para criar uma associação; stageIndexId é gerado pelo servidor.
     Color:
       type: object
       properties:

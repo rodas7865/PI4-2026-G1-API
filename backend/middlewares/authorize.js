@@ -14,13 +14,13 @@ const permissionByMethod = {
 
 const permissionByPath = {
 	Trabalhos: ['/works', '/work-orders'],
-	'Produção': ['/stages', '/stage-records'],
+	'Produção': ['/stage-records'],
 	Clientes: ['/clients'],
 	Colaboradores: ['/collaborators'],
 	Notas: ['/notes'],
 	Ficheiros: ['/files'],
 	Mensagens: ['/messages'],
-	'Catálogos' : ['/work-types', '/materials', '/teeth', '/colors'],
+	'Catálogos' : ['/work-types', '/materials', '/teeth', '/colors', '/stages', '/stage-indexes'],
 	Utilizadores : ['/users'],
 	Funções : ['/roles']
 };
