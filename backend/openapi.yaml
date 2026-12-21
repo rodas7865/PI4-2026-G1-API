@@ -882,20 +882,6 @@ paths:
         '404':
           description: Registro de etapa não encontrado.
 
-  /collaborators:
-    get:
-      summary: Listar colaboradores
-      security:
-        - cookieSession: []
-      responses:
-        '200':
-          description: Lista de colaboradores.
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Worker'
   /workers:
     get:
       summary: Listar trabalhadores
@@ -909,7 +895,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Worker'
+                  $ref: '#/components/schemas/WorkerInfo'
     post:
       summary: Criar trabalhador
       security:
@@ -2233,6 +2219,16 @@ components:
         roleId:
           type: integer
       required: [workerId, userId, roleId]
+    WorkerInfo:
+      type: object
+      properties:
+        user_id:
+          type: integer
+        worker_id:
+          type: integer
+        name:
+          type: string
+      required: [user_id, worker_id, name]
     Note:
       type: object
       properties:

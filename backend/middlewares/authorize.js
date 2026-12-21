@@ -16,7 +16,7 @@ const permissionByPath = {
 	Trabalhos: ['/works', '/work-orders'],
 	'Produção': ['/stage-records'],
 	Clientes: ['/clients'],
-	Colaboradores: ['/collaborators'],
+	Colaboradores: ['/workers'],
 	Notas: ['/notes'],
 	Ficheiros: ['/files'],
 	Mensagens: ['/messages'],

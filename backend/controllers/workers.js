@@ -4,10 +4,10 @@ const db = require('../config/database');
 
 router.get('/', async (_req, res) => {
     try {
-        const result = await db.query('SELECT * FROM worker ORDER BY worker_id');
+        const result = await db.query('SELECT user_id, worker_id, name FROM worker_info ORDER BY worker_id');
         res.json(result.rows);
     } catch (error) {
-        console.error('Error fetching collaborators:', error);
+        console.error('Error fetching workers:', error);
         res.status(500).json({ error: 'Internal server error' });
     }
 });
@@ -21,7 +21,7 @@ router.post('/', async (req, res) => {
         );
         res.status(201).json(result.rows[0].worker);
     } catch (error) {
-        console.error('Error creating collaborator:', error);
+        console.error('Error creating worker:', error);
         res.status(500).json({ error: 'Internal server error' });
     }
 });
@@ -33,11 +33,11 @@ router.get('/:workerId', async (req, res) => {
             [req.params.workerId]
         );
         if (result.rows.length === 0) {
-            return res.status(404).json({ error: 'Collaborator not found' });
+            return res.status(404).json({ error: 'Worker not found' });
         }
         res.json(result.rows[0]);
     } catch (error) {
-        console.error('Error fetching collaborator:', error);
+        console.error('Error fetching worker:', error);
         res.status(500).json({ error: 'Internal server error' });
     }
 });
@@ -50,11 +50,11 @@ router.patch('/:workerId', async (req, res) => {
             [req.params.workerId, userId, roleId]
         );
         if (!result.rows[0].worker) {
-            return res.status(404).json({ error: 'Collaborator not found' });
+            return res.status(404).json({ error: 'Worker not found' });
         }
         res.json(result.rows[0].worker);
     } catch (error) {
-        console.error('Error updating collaborator:', error);
+        console.error('Error updating worker:', error);
         res.status(500).json({ error: 'Internal server error' });
     }
 });
@@ -64,7 +64,7 @@ router.delete('/:workerId', async (req, res) => {
         await db.query('CALL sp_remove_worker($1::INTEGER)', [req.params.workerId]);
         res.status(204).send();
     } catch (error) {
-        console.error('Error deleting collaborator:', error);
+        console.error('Error deleting worker:', error);
         res.status(500).json({ error: 'Internal server error' });
     }
 });
