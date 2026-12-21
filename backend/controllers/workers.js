@@ -4,7 +4,7 @@ const db = require('../config/database');
 
 router.get('/', async (_req, res) => {
     try {
-        const result = await db.query('SELECT user_id, worker_id, name FROM worker_info ORDER BY worker_id');
+        const result = await db.query('SELECT user_id, worker_id, name FROM workers_info ORDER BY worker_id');
         res.json(result.rows);
     } catch (error) {
         console.error('Error fetching workers:', error);
