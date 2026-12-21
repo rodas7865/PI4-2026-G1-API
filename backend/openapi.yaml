@@ -2194,6 +2194,8 @@ components:
         startDateTime:
           type: string
           format: date-time
+          nullable: true
+          readOnly: true
         endDateTime:
           type: string
           format: date-time
@@ -2215,9 +2217,6 @@ components:
         workerId:
           type: integer
           nullable: true
-        startDateTime:
-          type: string
-          format: date-time
         note:
           type: string
           maxLength: 200

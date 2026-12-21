@@ -27,10 +27,10 @@ router.get('/work/:workId', async (req, res) => {
 
 router.post('/', async (req, res) => {
     try {
-        const { workId, stageId, workerId, startDateTime, note, index } = req.body;
+        const { workId, stageId, workerId, note, index } = req.body;
         const result = await db.query(
             'SELECT row_to_json(fn_create_stage_record($1::INTEGER,$2::INTEGER,$3::INTEGER,$4::TIMESTAMP,$5::TIMESTAMP,$6::VARCHAR(200),$7::INTEGER)) AS stage_record',
-            [workId, stageId, workerId, startDateTime, null, note, index]
+            [workId, stageId, workerId, null, null, note, index]
         );
         res.status(201).json(result.rows[0].stage_record);
     } catch (error) {
@@ -57,10 +57,10 @@ router.get('/:stageRecordId', async (req, res) => {
 
 router.patch('/:stageRecordId', async (req, res) => {
     try {
-        const { workId, stageId, workerId, startDateTime, note, index } = req.body;
+        const { workId, stageId, workerId, note, index } = req.body;
         const result = await db.query(
             'SELECT row_to_json(fn_update_stage_record($1::INTEGER,$2::INTEGER,$3::INTEGER,$4::INTEGER,$5::TIMESTAMP,$6::TIMESTAMP,$7::VARCHAR(200),$8::INTEGER)) AS stage_record',
-            [req.params.stageRecordId, workId, stageId, workerId, startDateTime, null, note, index]
+            [req.params.stageRecordId, workId, stageId, workerId, null, null, note, index]
         );
         if (!result.rows[0].stage_record) {
             return res.status(404).json({ error: 'Stage record not found' });
