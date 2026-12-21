@@ -27,10 +27,10 @@ router.get('/:workTypeId', async (req, res) => {
 
 router.post('/', async (req, res) => {
     try {
-        const { workTypeId, stageId } = req.body;
+        const { workTypeId, stageId, index } = req.body;
         const result = await db.query(
-            'SELECT row_to_json(fn_create_stage_index($1::INTEGER,$2::INTEGER)) AS stage_index',
-            [workTypeId, stageId]
+            'SELECT row_to_json(fn_create_stage_index($1::INTEGER,$2::INTEGER,$3::INTEGER)) AS stage_index',
+            [workTypeId, stageId, index]
         );
         res.status(201).json(result.rows[0].stage_index);
     } catch (error) {
@@ -57,10 +57,10 @@ router.get('/:stageIndexId', async (req, res) => {
 
 router.patch('/:stageIndexId', async (req, res) => {
     try {
-        const { workTypeId, stageId } = req.body;
+        const { workTypeId, stageId, index } = req.body;
         const result = await db.query(
-            'SELECT row_to_json(fn_update_stage_index($1::INTEGER,$2::INTEGER,$3::INTEGER)) AS stage_index',
-            [req.params.stageIndexId, workTypeId, stageId]
+            'SELECT row_to_json(fn_update_stage_index($1::INTEGER,$2::INTEGER,$3::INTEGER,$4::INTEGER)) AS stage_index',
+            [req.params.stageIndexId, workTypeId, stageId, index]
         );
         if (!result.rows[0].stage_index) {
             return res.status(404).json({ error: 'Stage index not found' });
