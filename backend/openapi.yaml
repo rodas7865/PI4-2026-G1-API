@@ -817,6 +817,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/StageRecord'
+  /stage-records/work/{workId}:
+    get:
+      summary: Listar registros de etapas por trabalho
+      security:
+        - cookieSession: []
+      parameters:
+        - $ref: '#/components/parameters/workId'
+      responses:
+        '200':
+          description: Lista de registros de etapas associados ao trabalho.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StageRecord'
   /stage-records/{stageRecordId}:
     parameters:
       - name: stageRecordId
