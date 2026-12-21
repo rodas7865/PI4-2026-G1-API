@@ -1544,6 +1544,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/StageIndex'
+  /stage-indexes/work-type/{workTypeId}:
+    get:
+      summary: Listar índices de etapa por tipo de trabalho
+      security:
+        - cookieSession: []
+      parameters:
+        - $ref: '#/components/parameters/workTypeId'
+      responses:
+        '200':
+          description: Lista de índices de etapa associados ao tipo de trabalho.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StageIndex'
   /stage-indexes/{stageIndexId}:
     get:
       summary: Obter associação de etapa e tipo de trabalho
