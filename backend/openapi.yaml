@@ -862,7 +862,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StageRecordInput'
+              $ref: '#/components/schemas/StageRecordUpdateInput'
       responses:
         '200':
           description: Registro de etapa atualizado.
@@ -2202,6 +2202,30 @@ components:
           type: integer
         workerId:
           type: integer
+          nullable: true
+        note:
+          type: string
+          maxLength: 200
+        index:
+          type: integer
+      required: [workId, stageId, index]
+    StageRecordUpdateInput:
+      type: object
+      properties:
+        workId:
+          type: integer
+        stageId:
+          type: integer
+        workerId:
+          type: integer
+          nullable: true
+        startDateTime:
+          type: string
+          format: date-time
+          nullable: true
+        endDateTime:
+          type: string
+          format: date-time
           nullable: true
         note:
           type: string
