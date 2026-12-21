@@ -1544,7 +1544,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/StageIndex'
-  /stage-indexes/work-type/{workTypeId}:
+  /stage-indexes/{workTypeId}:
     get:
       summary: Listar índices de etapa por tipo de trabalho
       security:
