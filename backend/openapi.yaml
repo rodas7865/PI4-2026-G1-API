@@ -2181,6 +2181,8 @@ components:
         endDateTime:
           type: string
           format: date-time
+          nullable: true
+          readOnly: true
         note:
           type: string
           maxLength: 200
@@ -2198,9 +2200,6 @@ components:
           type: integer
           nullable: true
         startDateTime:
-          type: string
-          format: date-time
-        endDateTime:
           type: string
           format: date-time
         note:
