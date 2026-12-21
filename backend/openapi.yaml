@@ -2180,7 +2180,9 @@ components:
         note:
           type: string
           maxLength: 200
-      required: [stageRecordId, workId, stageId]
+        index:
+          type: integer
+      required: [stageRecordId, workId, stageId, index]
     StageRecordInput:
       type: object
       properties:
@@ -2200,7 +2202,9 @@ components:
         note:
           type: string
           maxLength: 200
-      required: [workId, stageId]
+        index:
+          type: integer
+      required: [workId, stageId, index]
     Worker:
       type: object
       properties:
