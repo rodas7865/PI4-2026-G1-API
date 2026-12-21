@@ -71,7 +71,7 @@ app.use('/materials', authorize, materialsController);
 app.use('/messages', authorize, messagesController);
 app.use('/notes', authorize, notesController);
 app.use('/roles', authorize, rolesController);
-app.use('/stage-record', authorize, stageRecordController);
+app.use('/stage-records', authorize, stageRecordController);
 app.use('/stages', authorize, stagesController);
 app.use('/stage-indexes', authorize, stageIndexesController);
 app.use('/teeth', authorize, teethController);
